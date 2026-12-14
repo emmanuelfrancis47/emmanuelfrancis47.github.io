@@ -70,3 +70,8 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
 .figure { display: block; margin-top: 1rem; max-width: 46rem; }
 .figure img { display: block; width: 100%; height: auto; background: #fff; border-radius: 4px; }
 .hero p + p { margin-top: 1rem; }
+.portrait {
+  display: block; width: 9rem; height: 9rem; margin-bottom: 2rem;
+  border-radius: 50%; object-fit: cover; object-position: 50% 35%;
+  border: 1px solid var(--line);
+}
