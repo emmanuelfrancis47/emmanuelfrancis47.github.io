@@ -39,6 +39,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 tr.hl td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .bar{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--s4);vertical-align:middle;margin-left:.4rem}
 .notes{color:var(--muted);font-size:.85rem;margin-top:1.5rem}
+.video{margin-top:1.5rem}.video h2{font-size:1.15rem;margin:0 0 .3rem}.vnote{color:var(--muted);margin:0 0 .75rem;max-width:44rem}.video video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}
 .notes h2{font-size:1rem;color:var(--text);margin:1.25rem 0 .4rem}
 .notes ul{padding-left:1.1rem;margin:.25rem 0}
 a{color:var(--accent)}
@@ -71,6 +72,14 @@ a{color:var(--accent)}
       </div>
     </div>
   </div>
+  <section class="video" aria-labelledby="vidTitle">
+    <h2 id="vidTitle">Watch the video</h2>
+    <p class="vnote">A 2 minute 19 second narrated walk through the map, GDP per person at purchasing power parity, and how far the numbers can be trusted.</p>
+    <video controls preload="metadata" playsinline width="1280" height="720" poster="video-poster.jpg">
+      <source src="ghana-gdp-video.mp4" type="video/mp4">
+      <a href="ghana-gdp-video.mp4">Download the video (MP4, 40 MB)</a>
+    </video>
+  </section>
   <div class="notes">
     <h2>About these numbers</h2>
     <ul>
