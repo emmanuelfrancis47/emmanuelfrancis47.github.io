@@ -20,6 +20,7 @@ h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem}
 .controls label{font-weight:600}
 input[type=range]{flex:1;min-width:10rem;accent-color:var(--accent)}
 #yearOut{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;min-width:3.2rem}
+.caution{border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:.6rem .85rem;margin:0 0 1rem;font-size:.92rem;max-width:44rem}.caution[hidden]{display:none}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 svg{width:100%;height:auto;display:block}
@@ -57,6 +58,7 @@ a{color:var(--accent)}
       <input type="range" id="year" min="1990" max="2024" step="1" value="2024" aria-describedby="yearOut">
       <output id="yearOut" for="year">2024</output>
     </div>
+    <p class="caution" id="caution" role="status" hidden><strong>Ashanti ahead of Greater Accra this year is probably not real.</strong> The dataset puts more people in Ashanti than the census found. Weighted by 2021 census population, Greater Accra produced about 30% of GDP and Ashanti about 20%. <a href="#ashanti-check">More on this check</a></p>
     <div class="grid">
       <figure style="margin:0">
         <svg id="map" role="img" aria-labelledby="mapTitle"><title id="mapTitle">Map of Ghana's 16 regions shaded by share of national GDP</title></svg>
@@ -85,12 +87,14 @@ a{color:var(--accent)}
     <ul>
       <li><strong>They are modelled, not measured.</strong> No regional GDP table was found among the Ghana Statistical Service’s national accounts releases. The dataset spreads Ghana's national GDP across the country using spatial data, so it shows the broad pattern, not exact regional output.</li>
       <li><strong>How the regional figures were made.</strong> The dataset's total GDP grid (about 9 km cells) was summed inside each of the 16 regions. Cells crossing a boundary were split by area; the sea part of coastal cells was given to the region on shore. The 16 regions add up to intl$ <span id="sum2024"></span> billion in 2024, roughly 5% above the dataset's national GDP per person multiplied by an assumed population of about 34 million.</li>
+      <li id="ashanti-check"><strong>Ashanti is probably overstated.</strong> From 2016 to 2020 the map shows Ashanti producing more than Greater Accra. That is probably not true. The dataset assumes about 33 million people in Ghana in 2021, against 30.8 million in the census, and puts 22% of them in Ashanti, against 17.6% in the census. Keeping each region's GDP per person but using census population gives Greater Accra about 30% of GDP in 2021 and Ashanti about 20%, against 27.9% and 24.9% on this map. Greater Accra was therefore most likely the largest regional economy throughout. This check assumes the dataset's GDP per person for each region is right.</li>
       <li><strong>Units.</strong> International dollars at purchasing power parity (PPP), as published in the dataset, not cedis. Compare shares across years, not dollar totals: the dataset record does not state whether its dollars are at constant or current prices.</li>
       <li><strong>District detail.</strong> Hovering over a region shows its lowest and highest district GDP per person from the same dataset, also modelled. Some look implausible (for example Jirapa in Upper West), so treat close rankings with caution.</li>
     </ul>
     <h2>Sources</h2>
     <ul>
       <li>Kummu, M. et al. (2025). Downscaled gridded global dataset for GDP per capita PPP. <em>Scientific Data</em> 12, 178. <a href="https://doi.org/10.1038/s41597-025-04487-x">doi:10.1038/s41597-025-04487-x</a>. Data 1990–2024: <a href="https://doi.org/10.5281/zenodo.18429133">Zenodo</a>, CC BY 4.0.</li>
+      <li>Population check: Ghana Statistical Service, 2021 Population and Housing Census.</li>
       <li>Region boundaries: <a href="https://www.geoboundaries.org/">geoBoundaries</a> GHA ADM1 (2021), from OpenStreetMap, CC BY-SA 2.0.</li>
     </ul>
   </div>
@@ -145,6 +149,7 @@ function render(){
   const S=shares(year);
   document.getElementById('yearOut').textContent=year;
   document.getElementById('tcap').textContent=`Regions, ${year}`;
+  document.getElementById('caution').hidden = !(S['Ashanti'].share > S['Greater Accra'].share);
   lg.querySelectorAll('.sw').forEach(sw=>sw.style.background=css(sw.dataset.step));
   Object.entries(shapes).forEach(([name,p])=>{
     const s=S[name]; const col=css(STEPS[cls(s.share)]);
